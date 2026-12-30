@@ -37,7 +37,7 @@ pnpm dlx supabase@latest db reset
 pnpm dlx supabase@latest status
 ```
 
-`db reset` is destructive to this **local development database**. It applies migrations and `supabase/seed.sql`. Copy the reported API URL and anon key into `.env.local`:
+`db reset` is destructive to this **local development database**. It applies migrations and the local fixture seed when that file is present. The fixture seed is ignored by Git and is not included in the public repository; a fresh checkout can use demo mode or create accounts through local Supabase Auth. Copy the reported API URL and anon key into `.env.local`:
 
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
@@ -62,7 +62,7 @@ The local seed creates Cedar Creek Farm, Willow, Copper, Scout, Scout’s exhibi
    pnpm dlx supabase@latest db push
    ```
 
-2. Do **not** apply the local `seed.sql` to a real project. Swine/breeds are already included in migration 003.
+2. Do **not** apply local fixture data to a real project. Swine/breeds are already included in migration 003.
 3. Set the project URL and anon key in `.env.local`. Either the legacy anon key or a supported publishable key can fill the public key setting. Enable email/password Auth, keep email confirmation enabled, set minimum password length to 12, and configure Site URL plus `https://YOUR_APP/auth/callback` in the redirect allowlist.
 4. Register and confirm a breeder account, finish onboarding and create a farm. Register/confirm/onboard an adult exhibitor account. On an animal profile, **Assign exhibitor** by exact account email. Reassignment revokes the previous assignment immediately.
 5. Import the source into a GitHub repository and connect it to Vercel. Use Node 24, `pnpm install --frozen-lockfile`, `pnpm build`, default Next.js output, and set the three public environment values for the deployment. Set `NEXT_PUBLIC_SITE_URL` to its canonical HTTPS origin. Apply reviewed migrations before deploying code that requires them.
